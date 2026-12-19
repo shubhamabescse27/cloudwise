@@ -1,0 +1,1 @@
+{"name":"cloudwise-practice","private":true,"type":"module","scripts":{"test":"node --test","start":"node dev.js"}}

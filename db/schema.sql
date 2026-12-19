@@ -1,0 +1,1 @@
+-- TODO Design a scenarios table with UUID, name, workload JSONB and timestamp. Use a separate free database.
