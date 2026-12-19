@@ -1,0 +1,12 @@
+digraph G {
+graph [dpi=160, bgcolor="#101b31",pad=.5]
+node [shape=box,style="rounded,filled",fillcolor="#ffbc80",fontname="Helvetica",margin=.22]
+edge [color=white,fontcolor=white,fontname="Helvetica"]
+A [label="CloudWise | Browser\nTraffic editor and charts"]
+B [label="Vercel static hosting\nHTML + JavaScript"]
+C [label="Vercel Functions\n/health   /api/estimate   /api/plans"]
+D [label="Neon PostgreSQL\nSaved plans",shape=cylinder]
+A -> B [dir=both,label=" HTTPS"]
+A -> C [dir=both,label=" JSON"]
+C -> D [dir=both,label=" Parameterized SQL"]
+}

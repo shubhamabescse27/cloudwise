@@ -1,25 +1,30 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CloudWise | Capacity lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CloudWise • Capacity planner</title>
 <style>
-body{margin:0;background:#101b31;color:#fafafa;font:16px system-ui}main{width:min(92%,940px);margin:6vh auto}header,section{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{border-bottom:1px solid #40506b;padding-bottom:22px}h1{font-size:clamp(32px,6vw,56px);letter-spacing:-2px;margin-bottom:0}small,p{color:#b9c9de}strong,output{color:#ffad64}article{background:#192943;border:1px solid #344561;border-radius:16px;padding:24px;margin:24px 0}select,input{font:inherit;background:#101b31;color:white;border:1px solid #526480;padding:9px;border-radius:7px}#bars{height:170px;display:flex;align-items:end;gap:1%;border-bottom:1px solid #72809b;margin-top:20px}i{flex:1;background:#ff9948;border-radius:4px 4px 0 0}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:12px}input{width:100%;box-sizing:border-box}label{color:#c6d4e7;font-size:14px}output{font-size:26px}
-</style><main><header><strong>CloudWise / Capacity lab</strong><small>Shubham Jayswal · 2500320101136</small></header>
-<h1>Plan a day of traffic</h1><p>Edit requests per second for each hour. The chart shows required VM counts before scaling delay.</p>
-<article><section><label>VM size <select id="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><output id="peak"></output></section><div id="bars"></div><section><small>00:00</small><small>12:00</small><small>23:00</small></section></article>
-<h2>Hourly demand</h2><div id="fields"></div><p>Practice build · Cost comparison and account features pending.</p></main>
-<script type="module">
-import {required} from './model.js'
-const byId=id=>document.getElementById(id)
-const inputs=[8,5,4,4,5,12,20,60,96,170,240,156,130,180,230,151,91,65,57,38,24,17,13,8].map((v,h)=>{
- const label=document.createElement('label'),input=document.createElement('input')
- label.textContent=String(h).padStart(2,'0')+':00'
- input.type='number';input.min=0;input.max=1000000;input.value=v;input.required=true
- label.append(input);byId('fields').append(label);return input
-})
-function draw(){
- const bars=byId('bars');bars.replaceChildren()
- if(inputs.some(i=>!i.validity.valid)){byId('peak').textContent='Check hourly inputs';return}
- const counts=inputs.map(i=>required(i.valueAsNumber,byId('size').value))
- const max=Math.max(...counts);byId('peak').textContent='Peak · '+max+' VM(s)'
- counts.forEach((n,h)=>{const bar=document.createElement('i');bar.style.height=n/max*100+'%';bar.title=h+':00 · '+n+' VM(s)';bars.append(bar)})
-}
-document.addEventListener('input',draw);draw()
-</script></html>
+*{box-sizing:border-box}body{margin:0;background:#0d1629;color:#eff4ff;font:15px/1.5 system-ui}main{max-width:1170px;margin:auto;padding:0 4% 60px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:21px 0;border-bottom:1px solid #34425b}b,a,output{color:#ffb369}header b{font-size:23px;letter-spacing:-1px}a{margin-right:14px}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.6px;margin:28px 0 14px}h2{font-size:19px;margin:0 0 10px}article,details{background:#16233b;border:1px solid #31415d;padding:22px;border-radius:14px;margin:16px 0}p,small,label{color:#b6c7df}label{font-size:13px}input,select,button{background:#0e1b30;color:inherit;font:inherit;border:1px solid #485979;padding:10px;border-radius:7px;max-width:100%}input:not([type=checkbox]),select{width:100%;display:block;margin-top:5px;color:#fff}button,summary{cursor:pointer}button{background:#ffad61;color:#172034;border:none;font-weight:700;padding:11px 17px}button:hover{background:#ffd099}input{accent-color:#ffad61}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}.checks{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}summary{font-weight:600}#hours{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));margin-top:12px}.split{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}.split>*{min-width:0;margin:0}output{font-size:25px;font-weight:bold}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:9px 6px;text-align:right;border-bottom:1px solid #394864;white-space:nowrap}th{color:#a6bbd8}td:first-child,th:first-child{text-align:left}canvas{display:block;width:100%;height:215px}#msg{position:sticky;bottom:15px;background:#ffdbb6;color:#11233f;padding:12px;border-radius:8px}#msg:empty{display:none}#library{margin-top:15px}#library label{flex:1;min-width:140px}#auth{max-width:260px}#workspace{scroll-margin:15px}button:disabled{opacity:.6} @media(max-width:760px){.split{grid-template-columns:1fr}article{padding:15px}}@media print{body,article,details{background:white;color:black}label,small,p,b,output,th{color:#243758}button,nav,#workspace,#msg,details{display:none}article{break-inside:avoid}input:not([type=checkbox]),select{background:white;color:black}.split{display:block}}
+</style>
+<main><header><b>CloudWise</b><nav><a href="#rules">How we decide</a><a href="#workspace">Saved plans</a><button id="pdf">Print / PDF</button></nav></header>
+<h1>What will your workload cost?</h1>
+<form id="planner"><article><div class="fields">
+<label>Scenario<input id="title" maxlength="64" required value="Campus ERP"></label>
+<label>Traffic<select id="pattern"><option>Campus</option><option>Delivery</option><option>Constant</option><option>Custom</option></select></label>
+<label>Users<input type="number" id="users" min="0" max="1000000" required value="150"></label>
+<label>Storage · GB<input type="number" step="any" id="storageGB" min="0" required value="30"></label>
+<label>Data out · GB<input type="number" step="any" id="transferGB" min="0" required value="80"></label>
+<label>VM size<select id="vmSize"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label></div>
+<div class="checks"><label><input type="checkbox" id="osControl"> OS control</label><label><input type="checkbox" id="standard"> Ready-made app</label><label><input type="checkbox" id="campusData"> Data on campus</label><label><input type="checkbox" id="external"> Public tier</label><label><input type="checkbox" id="community"> Partner institutions</label></div>
+<details><summary id="caption">Edit hourly traffic</summary><div class="fields" id="hours"></div></details>
+<div class="row"><small>ABES Cloud · 30-day projection · Simulated INR</small><button>Calculate monthly costs →</button></div></article></form>
+<section id="results"><div class="split"><article><h2>Recommended setup</h2><output id="advice"></output><p id="reason"></p><small id="mix"></small></article>
+<article><h2>Monthly breakdown</h2><div class="scroll" id="costs"></div></article></div>
+<article><div class="row"><h2>Capacity over 24 hours</h2><select id="mode" style="width:auto"><option value="iaas">IaaS</option><option value="paas">PaaS</option></select></div>
+<small>Instances · <b>Orange required</b> / Blue active / Gray fixed peak</small><canvas id="curve"></canvas><output id="summary"></output><p id="sla"></p><details><summary>Hourly data</summary><div class="scroll" id="hourly"></div></details></article>
+<article><h2>Break-even over 60 months</h2><small>INR · Orange metered cloud / Blue on-premise including purchase</small><canvas id="cross"></canvas><b id="month"></b></article></section>
+<article id="workspace"><h2>Saved plans</h2><p>Use the evaluator code to save or compare. Anyone with a shared link can view that plan. Use fictional data.</p>
+<div class="row"><input type="password" placeholder="Evaluator access code" aria-label="Evaluator access code" id="auth"><button id="login">Sign in</button></div>
+<div id="library" hidden><div class="row"><button id="save">Save current workload</button><a id="share" hidden>Open share link</a></div><div class="row"><label>Plan A<select id="a"></select></label><label>Plan B<select id="b"></select></label><button id="compare">Compare</button></div><div id="diff" class="scroll"></div><div id="links"></div></div></article>
+<details id="rules"><summary>How we decide</summary>
+<p>First matching rule wins. OS control selects IaaS. Otherwise a ready-made app selects SaaS. All remaining apps use PaaS.</p>
+<p>Campus data with a public tier selects Hybrid. Campus data alone selects Private. Otherwise shared institutions select Community and all remaining cases use Public.</p>
+<p>Small, Medium and Large handle 100, 200 and 400 req/s for ₹4, ₹8 and ₹16 per hour. Reserve peak capacity for 720 hours at 40% off. PaaS handles 150 req/s for ₹6/hour. SaaS costs ₹150/user. Local servers handle 400 req/s and cost ₹240,000 over 36 months plus ₹3,000/month each. Every option includes ₹2/GB storage and ₹5/GB transfer.</p>
+<p>Each day starts with one instance. Target 70%, one hour scale-up delay, immediate scale-down. PaaS adds one at a time. Savings include delayed starts. Waste compares fixed and required instance-hours. The mixed plan preschedules demand without delay.</p></details>
+<small>Shubham Jayswal · 2500320101136 · Problem 2</small><div id="msg" role="status"></div></main><script type="module" src="/ui.js"></script></html>

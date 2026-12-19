@@ -1,1 +1,12 @@
-{"name":"cloudwise-practice","private":true,"type":"module","scripts":{"test":"node --test","start":"node dev.js"}}
+{
+  "name": "cloudwise-capacity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env dev.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
