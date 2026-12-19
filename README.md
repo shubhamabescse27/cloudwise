@@ -28,7 +28,7 @@ POST /api/estimate accepts:
 Returns recommendation, five itemized costs, hourly capacity, mixed plan and cash flow. Invalid input returns 400. GET /health returns roll_no, problem and commit. GET /api/plans and POST /api/plans (title and inputs) require Authorization Bearer REVIEW_KEY. GET /api/plans?id=UUID reads a shared plan. Sign out clears the in-memory code. Print > Save as PDF exports results.
 
 ## Important links
-[Repository](https://github.com/shubhamabescse27/cloudwise) · Production, health and demo video links pending.
+[Repository](https://github.com/shubhamabescse27/cloudwise) · [Live dashboard](https://cloudwise-abes-1136.vercel.app) · [Health](https://cloudwise-abes-1136.vercel.app/health) · Demo recording pending.
 
 ## Declaration
 ChatGPT generated the implementation, tests, architecture and documentation. Student review, testing and individual declaration remain with the student.
